@@ -342,10 +342,15 @@ async function cloudConnect(){
  try{
   cloudMeta.branch=await cloudRepoInfo();
   const remote=await cloudReadFile();
-  if(repo!==oldMeta.repo){cloudMeta.sha=null;cloudMeta.dirty=true}
   const localHasData=!!(data.cards.length||data.logs.length);
+  const sameRepo=repo===oldMeta.repo;
+  if(!sameRepo){cloudMeta.sha=null;cloudMeta.dirty=localHasData}
   const same=remote.data&&JSON.stringify(remote.data)===JSON.stringify({cards:data.cards,logs:data.logs});
   if(same){cloudMeta.sha=remote.sha;cloudMeta.dirty=false;cloudConflict=false}
+  else if(remote.data&&!localHasData){cloudAdopt(remote)}
+  else if(remote.data&&!remote.data.cards.length&&!remote.data.logs.length&&localHasData&&(!sameRepo||!oldMeta.sha)){
+   cloudMeta.sha=remote.sha;cloudMeta.dirty=true;cloudConflict=false;
+  }
   else if(remote.data&&!cloudMeta.dirty&&(!localHasData||(repo===oldMeta.repo&&oldMeta.sha))){cloudAdopt(remote)}
   else if(remote.sha!==cloudMeta.sha&&(localHasData||cloudMeta.dirty)){cloudConflict=true;cloudMeta.dirty=true}
   else {cloudMeta.sha=remote.sha;cloudConflict=false;if(localHasData)cloudMeta.dirty=true}
@@ -361,7 +366,7 @@ function cloudDisconnect(){
  sessionStorage.removeItem(TOKEN_KEY);localStorage.removeItem(TOKEN_KEY);cloudStore();
  cloudMessage='已中斷 GitHub 連線，錯題仍保存在此瀏覽器。';cloudPaint();
 }
-async function cloudSync(){
+async function cloudSync(allowEmpty=false){
  if(!cloudMeta.enabled||!cloudToken||cloudBusy||cloudConflict)return;
  cloudBusy=true;const sent=cloudGeneration;
  try{
@@ -380,6 +385,14 @@ async function cloudSync(){
     cloudMeta.sha=remote.sha;cloudMeta.dirty=false;cloudStore();cloudMessage='GitHub 已同步。';return
    }
    cloudConflict=true;cloudMessage='GitHub 已有其他變更，請在資料管理選擇版本。';return;
+  }
+  if(!data.cards.length&&!data.logs.length&&!allowEmpty){
+   if(remote.data&&(remote.data.cards.length||remote.data.logs.length)){
+    cloudConflict=true;cloudMessage='本機為空，已暫停上傳以保留 GitHub 資料。請載入雲端版本。';
+   }else{
+    cloudMeta.dirty=false;cloudStore();cloudMessage='目前沒有錯題需要上傳。';
+   }
+   return;
   }
   const content=cloudEncode(JSON.stringify({version:1,cards:data.cards,logs:data.logs},null,2));
   const body={message:'Sync study notebook',content,branch:cloudMeta.branch};
@@ -405,7 +418,7 @@ async function cloudKeep(){
  if(!confirm('保留本機版本會以此瀏覽器的資料取代 GitHub 上的備份。請先匯出需要保留的雲端資料。確定上傳？'))return;
  try{
   await cloudRepoInfo();const remote=await cloudReadFile();
-  cloudMeta.sha=remote.sha;cloudMeta.dirty=true;cloudConflict=false;cloudStore();cloudSync();
+  cloudMeta.sha=remote.sha;cloudMeta.dirty=true;cloudConflict=false;cloudStore();cloudSync(true);
  }catch(e){notify(e.message||'無法連線 GitHub。')}
 }
 function cloudInit(){
