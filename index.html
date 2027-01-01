@@ -92,7 +92,7 @@ function articles(){return [...new Set(data.cards.map(articleOf).filter(Boolean)
 function cardTypes(){return [...new Set(data.cards.map(typeOf).filter(Boolean))]}
 function countBy(fn,v){return data.cards.filter(c=>fn(c)===v).length}
 const FORM_MEANING_113=['113e4-q01','113e4-q02','113e4-q25','113e4-q26'];
-function classOf(c){let cat=categoryOf(c);if(cat==='文言三十篇')return typeOf(c)==='注釋'?'形音義':'閱讀';if(cat==='113-4北北基考題')return FORM_MEANING_113.includes(c.id)?'形音義':'閱讀';let s=(c.tags||'')+' '+c.question;return /形音義|字音|字形|注音|詞義|成語|錯別字|讀音/.test(s)?'形音義':'閱讀'}
+function classOf(c){let t0=tagList(c);if(t0.includes('形音義'))return '形音義';if(t0.includes('閱讀'))return '閱讀';let cat=categoryOf(c);if(cat==='文言三十篇')return typeOf(c)==='注釋'?'形音義':'閱讀';if(cat==='113-4北北基考題')return FORM_MEANING_113.includes(c.id)?'形音義':'閱讀';let s=(c.tags||'')+' '+c.question;return /形音義|字音|字形|注音|詞義|成語|錯別字|讀音/.test(s)?'形音義':'閱讀'}
 function classes(){return ['閱讀','形音義'].filter(v=>data.cards.some(c=>classOf(c)===v))}
 const palette=[['#eeeaff','#5b4cc5'],['#e2f3ed','#26765c'],['#fff0d8','#a56512'],['#e5edff','#4366b6'],['#fce5ef','#a44873']];
 function color(s){let n=0;for(let c of s)n+=c.codePointAt(0);return palette[n%palette.length]}
