@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f7fb">
+<title>錯題日誌 · Study Deck</title>
+
+<style>
+*{box-sizing:border-box} :root{--bg:#f5f6fa;--paper:#fff;--ink:#20243a;--muted:#73798d;--line:#e7e9f1;--purple:#6255d9;--purple-dark:#4e40c0;--soft:#efedff;--green:#238369;--radius:18px;--shadow:0 3px 12px rgba(39,42,85,.035)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;font-size:15px;line-height:1.55}button,input,textarea,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #a49af9;outline-offset:3px}button{border:0;background:none;color:inherit}button:disabled{opacity:.5;cursor:not-allowed}svg{display:block;flex-shrink:0} .icon{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.shell{min-height:100vh;display:flex}.sidebar{width:244px;flex-shrink:0;background:#fff;border-right:1px solid var(--line);position:fixed;inset:0 auto 0 0;display:flex;flex-direction:column;padding:31px 19px 23px;z-index:2}.brand{display:flex;align-items:center;gap:12px;padding:0 6px 38px}.brand-mark{width:45px;height:45px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,#8071f2,#5145c6);color:white;box-shadow:0 5px 12px #6255d936}.brand-mark svg{width:29px;height:29px}.brand-name{font-size:21px;font-weight:800;letter-spacing:1px;line-height:1.3}.brand-sub{font-size:10px;font-weight:750;letter-spacing:2px;color:#888da0;margin-top:2px}.nav-label{font-size:11px;font-weight:750;letter-spacing:2px;color:#9196a7;padding:0 13px;margin:0 0 12px}.nav{display:flex;flex-direction:column;gap:5px}.nav button{display:flex;align-items:center;gap:13px;width:100%;border-radius:12px;padding:12px 13px;color:#5d6378;font-weight:650;text-align:left;transition:background .16s,color .16s}.nav button:hover,.side-link:hover{background:#f4f3ff;color:var(--purple)}.nav button.active{background:var(--soft);color:var(--purple-dark)}.nav button.active:after{content:"";width:6px;height:6px;border-radius:50%;background:var(--purple);margin-left:auto}.side-bottom{margin-top:auto}.storage-box{background:#f6f5ff;border:1px solid #e8e5ff;border-radius:15px;padding:15px 13px;margin-bottom:12px}.storage-icon{color:var(--purple);margin-bottom:8px}.storage-title{font-weight:750;font-size:14px}.storage-text{font-size:12px;color:var(--muted);margin-top:2px}.side-link{display:flex;gap:12px;align-items:center;padding:10px 13px;width:100%;border-radius:11px;color:#60677c;font-weight:650;text-align:left}.side-link.active{background:var(--soft);color:var(--purple)}
+.main{margin-left:244px;width:calc(100% - 244px);padding:34px 42px 48px}.content{max-width:1320px;margin:0 auto}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}.eyebrow{color:var(--muted);font-size:12px;font-weight:650;letter-spacing:1px;display:flex;align-items:center;gap:8px;margin-bottom:5px}.eyebrow .icon{width:15px;height:15px}.top h1{font-size:32px;line-height:1.25;letter-spacing:.5px;margin:0 0 4px;font-weight:800}.subtitle{margin:0;color:var(--muted);font-size:14px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:11px 17px;font-weight:700;white-space:nowrap;transition:transform .15s,background .15s}.btn:hover{transform:translateY(-1px)}.btn .icon{width:19px;height:19px}.primary{color:white;background:var(--purple);box-shadow:0 4px 10px #6255d926}.primary:hover{background:var(--purple-dark)}.secondary{background:white;border:1px solid var(--line);color:#50566c}.secondary:hover{background:#f7f6ff}.danger{color:#b2384a;background:#fff1f2;border:1px solid #f7d6db}.small{padding:7px 12px;font-size:13px;border-radius:9px}
+.hero{position:relative;overflow:hidden;min-height:244px;border-radius:22px;background:linear-gradient(112deg,#4133a4 0%,#5b4bd0 48%,#7766e8 100%);color:#fff;display:flex;align-items:center;box-shadow:0 8px 20px #5545c326}.hero:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#ffffff2b 1px,transparent 1px);background-size:19px 19px;mask-image:linear-gradient(to right,transparent 22%,black 75%);pointer-events:none}.hero-copy{position:relative;z-index:1;padding:25px 32px;max-width:62%}.hero-kicker{display:inline-flex;align-items:center;gap:8px;padding:4px 10px;border-radius:20px;border:1px solid #ffffff45;background:#ffffff16;color:#f0edff;font-size:12px;font-weight:650;letter-spacing:.6px}.dot{width:7px;height:7px;border-radius:50%;background:#b9f4dc;box-shadow:0 0 0 3px #b9f4dc25}.hero h2{font-size:clamp(26px,3vw,43px);line-height:1.25;letter-spacing:1px;margin:12px 0 6px;font-weight:850}.hero p{font-size:15px;color:#e8e4ff;margin:0 0 16px}.hero .btn{background:white;color:#5041bd;padding:10px 17px;box-shadow:0 4px 10px #30227825}.hero-art{position:absolute;right:1%;top:0;height:100%;width:41%;max-width:430px;display:flex;align-items:center;justify-content:center;pointer-events:none}.hero-art svg{width:100%;height:100%;overflow:visible}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:19px 0 24px}.metric{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:18px 19px;box-shadow:var(--shadow);display:flex;gap:14px;align-items:flex-start;min-height:109px}.metric-icon,.round-icon{width:43px;height:43px;display:grid;place-items:center;border-radius:13px;flex-shrink:0}.metric-icon .icon{width:23px;height:23px}.violet{background:#eeebff;color:#6353d6}.amber{background:#fff1d9;color:#af7014}.mint{background:#dff5eb;color:#248568}.metric-label{font-size:13px;font-weight:650;color:#666d81}.metric-number{font-size:29px;line-height:1.15;font-weight:800;letter-spacing:-.7px;margin:2px 0}.metric-note{font-size:12px;color:var(--muted)}.lower{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(260px,1fr);gap:18px;align-items:start}.panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}.panel-head{padding:19px 20px 13px;display:flex;align-items:center;justify-content:space-between;gap:8px}.panel h2,.section-title{font-size:19px;font-weight:780;margin:0;letter-spacing:.2px}.text-link{color:var(--purple);display:inline-flex;align-items:center;gap:3px;font-size:13px;font-weight:700;padding:5px 0}.text-link .icon{width:16px;height:16px}.recent{padding:0 19px 8px}.recent-row{display:flex;align-items:center;gap:12px;text-align:left;width:100%;padding:13px 0;border-top:1px solid #edf0f5}.recent-row:hover .row-title{color:var(--purple)}.subject-mark{width:39px;height:39px;border-radius:11px;display:grid;place-items:center;font-size:16px;font-weight:800;flex-shrink:0}.row-main{min-width:0;flex:1}.row-title{font-size:14px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.row-sub{font-size:12px;color:var(--muted);margin-top:2px;display:flex;align-items:center;gap:6px}.pill{display:inline-flex;align-items:center;border-radius:20px;padding:3px 9px;font-size:11px;font-weight:700;white-space:nowrap}.due-pill{background:#fff0d7;color:#98600e}.future-pill{background:#e9f5ef;color:#34775b}.chart-wrap{padding:4px 20px 18px}.chart-caption{font-size:12px;color:var(--muted);margin:0 0 12px}.chart{height:123px;display:flex;align-items:end;gap:9px;border-bottom:1px solid var(--line);background:repeating-linear-gradient(to top,transparent 0,transparent 30px,#eceef5 31px,#eceef5 32px)}.bar-col{height:100%;flex:1;display:flex;align-items:end;justify-content:center;position:relative}.bar{width:70%;max-width:29px;min-height:3px;background:#b9b0fa;border-radius:6px 6px 0 0}.bar.today{background:#6657d8}.bar-num{position:absolute;bottom:calc(var(--h) + 3px);font-size:10px;font-weight:700;color:#726a9d}.chart-days{display:flex;gap:9px;margin-top:5px}.chart-days span{flex:1;text-align:center;font-size:11px;color:var(--muted)}.chart-summary{border-top:1px solid var(--line);margin-top:13px;padding-top:10px;color:var(--muted);font-size:12px}.chart-summary strong{color:var(--ink)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:15px}.field,.select{border:1px solid #dfe2ed;background:#fff;border-radius:11px;padding:10px 12px;color:var(--ink);min-width:0}.search{flex:1;min-width:180px}.bank-list{display:flex;flex-direction:column;gap:10px}.bank-card{background:white;border:1px solid var(--line);border-radius:15px;padding:16px 18px;display:flex;gap:14px;align-items:flex-start}.bank-card .row-title{font-size:16px;white-space:normal;overflow-wrap:anywhere}.bank-card .row-sub{flex-wrap:wrap}.bank-actions{display:flex;gap:5px}.icon-btn{display:grid;place-items:center;border-radius:9px;width:35px;height:35px;color:var(--muted)}.icon-btn:hover{background:var(--soft);color:var(--purple)}.empty{padding:32px 20px;text-align:center;color:var(--muted)}.empty h3{color:var(--ink);margin:0 0 6px}.empty p{margin:0 0 12px}.tag{background:#f0f1f6;color:#687087;border-radius:20px;padding:2px 8px;font-size:11px}.review-box{max-width:800px;margin:0 auto}.review-card{padding:26px;min-height:260px}.review-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--muted);font-size:13px}.progress{height:7px;border-radius:8px;background:#e6e5f3;overflow:hidden;margin:12px 0 20px}.progress div{height:100%;background:var(--purple);border-radius:8px}.question-text,.answer-text{white-space:pre-wrap;overflow-wrap:anywhere;font-size:21px;font-weight:650;margin:20px 0}.answer-text{font-size:17px;font-weight:500}.answer-area{border-top:1px solid var(--line);padding-top:15px}.answer-area h3{margin:0;color:var(--purple);font-size:14px}.card-image{max-width:100%;max-height:300px;border-radius:10px;object-fit:contain;margin:12px 0}.review-controls{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:16px}.rating{flex:1;min-width:85px;border-radius:12px;padding:11px 8px;font-weight:750;border:1px solid transparent}.rating small{display:block;font-weight:500;font-size:12px}.rating.r0{background:#ffe9ed;color:#ad3449}.rating.r1{background:#fff1d9;color:#945b0a}.rating.r2{background:#eae7ff;color:#5141bd}.rating.r3{background:#dff5eb;color:#21725a}.rating:hover{filter:brightness(.97)}.settings-panel{padding:21px;margin-bottom:14px}.settings-panel h2{margin-bottom:5px}.settings-panel p{color:var(--muted);margin:0 0 14px}.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.subject-row{margin:12px 0}.subject-line{display:flex;justify-content:space-between;font-size:13px;font-weight:650}.subject-track{height:9px;background:#f0f1f7;border-radius:9px;overflow:hidden;margin-top:5px}.subject-track div{height:100%;border-radius:9px}
+dialog{border:1px solid var(--line);border-radius:20px;padding:0;width:min(560px,calc(100% - 24px));max-height:90vh;color:var(--ink);box-shadow:0 20px 65px #20243a30}dialog::backdrop{background:#22264166;backdrop-filter:blur(2px)}.modal-head{display:flex;align-items:center;justify-content:space-between;padding:18px 21px;border-bottom:1px solid var(--line)}.modal-head h2{margin:0;font-size:20px}.modal-body{padding:19px 21px;display:grid;gap:13px}.label{font-size:13px;font-weight:700;display:block;margin-bottom:4px}.modal-body .field,.modal-body textarea{width:100%}.modal-body textarea{resize:vertical;min-height:82px}.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.modal-foot{display:flex;justify-content:flex-end;gap:9px;padding:0 21px 20px}.hint{font-size:12px;color:var(--muted)}.toast{position:fixed;bottom:20px;right:20px;z-index:10;background:#292641;color:white;border-radius:12px;padding:11px 17px;box-shadow:var(--shadow);max-width:calc(100vw - 40px)}[hidden]{display:none!important}.example-note{color:var(--muted);font-size:12px;margin-top:17px}.inline-actions{display:flex;gap:8px;flex-wrap:wrap}
+@media(min-width:1450px){.main{padding-left:54px;padding-right:54px}.hero{min-height:270px}}
+@media(max-width:1050px){.sidebar{width:205px;padding-left:13px;padding-right:13px}.main{margin-left:205px;width:calc(100% - 205px);padding:27px 25px}.lower{grid-template-columns:minmax(0,1.3fr) minmax(230px,1fr)}.metric{padding:14px 12px;gap:9px}.metric-icon{width:36px;height:36px}.hero-copy{padding:24px}.brand-name{font-size:19px}}
+@media(max-width:760px){.shell{display:block}.sidebar{position:static;width:100%;padding:12px 15px 8px;border-right:0;border-bottom:1px solid var(--line)}.brand{padding:0 0 10px;gap:8px}.brand-mark{width:34px;height:34px;border-radius:10px}.brand-mark svg{width:23px;height:23px}.brand-name{font-size:17px}.brand-sub{font-size:8px}.nav-label,.storage-box{display:none}.nav{flex-direction:row;gap:3px;overflow:auto}.nav button{width:auto;white-space:nowrap;padding:8px 10px;gap:5px;font-size:13px}.nav button .icon,.side-link .icon{width:17px;height:17px}.nav button.active:after{display:none}.side-bottom{position:absolute;right:14px;top:13px}.side-link{font-size:12px;padding:5px 8px;gap:5px}.main{margin:0;width:100%;padding:20px 15px 35px}.top{margin-bottom:15px}.top h1{font-size:25px}.top .btn{padding:9px 11px;font-size:13px}.hero{min-height:200px}.hero-copy{padding:17px;max-width:70%}.hero h2{font-size:25px}.hero p{font-size:13px}.hero-art{width:34%;right:0}.metrics{gap:7px;margin:12px 0}.metric{display:block;padding:11px 9px;min-height:0}.metric-icon{width:30px;height:30px;border-radius:9px;margin-bottom:5px}.metric-icon .icon{width:18px;height:18px}.metric-number{font-size:23px}.metric-label,.metric-note{font-size:11px}.lower,.stats-grid{grid-template-columns:1fr}.panel-head{padding:15px 15px 10px}.recent{padding:0 15px 5px}.bank-card{padding:13px 10px;gap:8px}.bank-actions{flex-direction:column}.form-row{grid-template-columns:1fr}.review-card{padding:17px}}
+@media(max-width:390px){.nav button{padding:7px 6px}.hero-art{opacity:.65}.hero-copy{max-width:79%}.subtitle{font-size:12px}}
+
+.bridge-banner{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#eeedff;color:#4c42a3;border:1px solid #ddd9ff;border-radius:12px;padding:10px 14px;margin-bottom:16px;font-size:13px}
+.bridge-banner button{font-weight:700;color:inherit;text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+<div class="brand"><div class="brand-mark" id="brandMark"></div><div><div class="brand-name">錯題日誌</div><div class="brand-sub">STUDY DECK</div></div></div>
+<div class="nav-label">學習空間</div>
+<nav class="nav" id="nav" aria-label="主要導覽"></nav>
+<div class="side-bottom"><div class="storage-box"><div class="storage-icon" id="storageIcon"></div><div class="storage-title">個人學習空間</div><div class="storage-text">資料儲存在此裝置</div></div><button class="side-link" id="settingsLink"></button></div>
+</aside>
+<main class="main"><div class="content"><div class="bridge-banner" id="cloudBanner" hidden><span id="cloudLabel" role="status"></span><button data-action="settings">管理 GitHub 同步</button></div><div id="app"></div></div></main>
+</div>
+<dialog id="editor"><form id="editForm"><div class="modal-head"><h2 id="editorTitle">新增錯題</h2><button type="button" class="icon-btn" id="closeEditor" aria-label="關閉"></button></div>
+<div class="modal-body">
+<div><label class="label" for="question">題目 *</label><textarea class="field" id="question" required placeholder="輸入題目或貼上題目文字"></textarea></div>
+<div class="form-row"><div><label class="label" for="subject">科目 *</label><input class="field" id="subject" required maxlength="30" list="subjectList" placeholder="例如：數學"><datalist id="subjectList"></datalist></div><div><label class="label" for="tags">標籤</label><input class="field" id="tags" maxlength="120" placeholder="例如：代數, 易錯"></div></div>
+<div><label class="label" for="answer">正確答案 *</label><textarea class="field" id="answer" required placeholder="輸入答案"></textarea></div>
+<div><label class="label" for="wrongAnswer">我當時的答案</label><textarea class="field" id="wrongAnswer" placeholder="選填，記錄自己答錯的內容"></textarea></div>
+<div><label class="label" for="notes">解析與錯誤原因</label><textarea class="field" id="notes" placeholder="寫下解題步驟、錯在哪裡或下次提醒"></textarea></div>
+<div><label class="label" for="imageFile">題目圖片</label><input class="field" id="imageFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif"><div class="hint">可選擇檔案或貼上圖片。支援 PNG、JPG、WebP、GIF，最大 2 MB。</div><div id="imagePreview"></div></div>
+</div><div class="modal-foot"><button type="button" class="btn secondary" id="cancelEdit">取消</button><button type="submit" class="btn primary">儲存錯題</button></div></form></dialog>
+<input id="restoreFile" type="file" accept="application/json,.json" hidden><input id="importFile" type="file" accept="application/json,.json" hidden><div class="toast" id="toast" role="status" hidden></div>
+<script>
+window.addEventListener('error',function(e){let p=document.createElement('pre');p.style.cssText='position:fixed;top:10px;left:260px;z-index:9999;background:#fff1d9;color:#602;padding:20px;white-space:pre-wrap';p.textContent='頁面載入錯誤：'+e.message+' 行 '+e.lineno;document.body.appendChild(p)});
+</script>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const paths={
+home:'<path d="M3 10.5 12 3l9 7.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 19.5z"/><path d="M9 21v-7h6v7"/>',
+review:'<path d="M20 11a8 8 0 1 0-2 6"/><path d="M20 4v7h-7"/><path d="M12 7v5l3 2"/>',
+bank:'<rect x="5" y="5" width="15" height="16" rx="2"/><path d="M8 2h11M8 10h9M8 14h7"/>',
+stats:'<path d="M3 21h18M6 17v-5M12 17V5M18 17V8"/>',
+settings:'<path d="m12 3 2 .5.8 2.2 2 .9 2.2-.9 1.5 2.6-1.6 1.7.2 2.2 2 1.4-.8 2.9-2.5.2-1.5 1.6.1 2.4-2.8 1-1.5-1.9-2.2-.2-1.8 1.5-2.5-1.5.7-2.3-.9-2-2.2-.8-.2-3 2.2-1 .7-2.1-1-2.2L6 5.5l2.1 1 2-.8L12 3z"/><circle cx="12" cy="12" r="3"/>',
+plus:'<path d="M12 5v14M5 12h14"/>',arrow:'<path d="m9 18 6-6-6-6"/>',play:'<path d="m8 5 11 7-11 7z"/>',
+clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+layers:'<path d="m12 3 9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/>',
+flame:'<path d="M12 22c-5 0-8-3.5-8-8 0-4 2.5-7 5-9-.4 3 1 4 2 5 2-2 3-5 3-8 4 4 6 8 6 12 0 4.5-3 8-8 8z"/><path d="M12 22c-2.5 0-4-1.8-4-4 0-2 1.5-4 4-6 1.8 2.1 4 4.1 4 6s-1.5 4-4 4z"/>',
+book:'<path d="M3 5c4-1 7 0 9 2 2-2 5-3 9-2v13c-4-1-7 0-9 2-2-2-5-3-9-2zM12 7v13"/>',
+save:'<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>',
+close:'<path d="m6 6 12 12M18 6 6 18"/>',edit:'<path d="m4 16 12-12 4 4L8 20l-5 1zM14 6l4 4"/>',
+trash:'<path d="M4 7h16M9 7V4h6v3M7 7l1 14h8l1-14M10 10v8M14 10v8"/>',
+flip:'<path d="M4 8h14l-3-3M20 16H6l3 3M18 8l-3 3M6 16l3-3"/>',
+download:'<path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/>',
+upload:'<path d="M12 16V4m-5 5 5-5 5 5M4 17v4h16v-4"/>',
+calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/>'
+};
+function icon(name){return '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">'+(paths[name]||'')+'</svg>'}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function id(){return Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10)}
+const DAY=86400000, KEY='study-deck-v1';
+function dayKey(t){let d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function dayOffset(n){let d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+n);return d.getTime()}
+function seed(){return {cards:[],logs:[]}}
+let data, toastTimer;
+try{let saved=localStorage.getItem(KEY);data=saved?JSON.parse(saved):seed();if(!Array.isArray(data.cards)||!Array.isArray(data.logs))throw Error();}catch(e){data=seed()}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(data));cloudChanged();return true}catch(e){notify('無法儲存，瀏覽器空間可能已滿。請先匯出備份並移除大型圖片。');return false}}
+let page='home', editing=null, imageDraft='', imageLoading=false, imageVersion=0, session=null, filterSubject='', filterText='', filterStatus='all';
+function notify(s){$('toast').textContent=s;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,3500)}
+function dueCards(){return data.cards.filter(c=>c.due<=Date.now()).sort((a,b)=>a.due-b.due)}
+function subjects(){return [...new Set(data.cards.map(c=>c.subject))].sort((a,b)=>a.localeCompare(b,'zh-Hant'))}
+const palette=[['#eeeaff','#5b4cc5'],['#e2f3ed','#26765c'],['#fff0d8','#a56512'],['#e5edff','#4366b6'],['#fce5ef','#a44873']];
+function color(s){let n=0;for(let c of s)n+=c.codePointAt(0);return palette[n%palette.length]}
+function mark(s){let p=color(s);return '<div class="subject-mark" style="background:'+p[0]+';color:'+p[1]+'">'+esc(Array.from(s)[0]||'題')+'</div>'}
+function pill(c){return c.due<=Date.now()?'<span class="pill due-pill">待複習</span>':'<span class="pill future-pill">'+esc(shortDate(c.due))+'</span>'}
+function shortDate(t){return new Intl.DateTimeFormat('zh-TW',{month:'numeric',day:'numeric'}).format(new Date(t))+' 複習'}
+function streak(){let days=new Set(data.logs.map(l=>dayKey(l.time)));let n=0;let offset=days.has(dayKey(Date.now()))?0:-1;while(days.has(dayKey(dayOffset(offset)))){n++;offset--}return n}
+function weekly(){return Array.from({length:7},(_,i)=>{let t=dayOffset(i-6),key=dayKey(t);return {label:'日一二三四五六'[new Date(t).getDay()],count:data.logs.filter(l=>dayKey(l.time)===key).length}})}
+function chart(){let w=weekly(),max=Math.max(4,...w.map(d=>d.count)),total=w.reduce((a,b)=>a+b.count,0);return '<div class="chart-wrap"><p class="chart-caption">最近 7 天的複習次數</p><div class="chart" role="img" aria-label="最近七天共 '+total+' 次複習">'+w.map((d,i)=>{let h=Math.round(d.count/max*88);return '<div class="bar-col" style="--h:'+h+'%">'+(d.count?'<span class="bar-num">'+d.count+'</span>':'')+'<div class="bar '+(i===6?'today':'')+'" style="height:'+h+'%"></div></div>'}).join('')+'</div><div class="chart-days">'+w.map(d=>'<span>'+d.label+'</span>').join('')+'</div><div class="chart-summary">近 7 天累計 <strong>'+total+'</strong> 次複習</div></div>'}
+function metric(iconName,cls,label,num,note){return '<div class="metric"><div class="metric-icon '+cls+'">'+icon(iconName)+'</div><div><div class="metric-label">'+label+'</div><div class="metric-number">'+num+'</div><div class="metric-note">'+note+'</div></div></div>'}
+const art='<svg viewBox="0 0 360 245" aria-hidden="true"><defs><linearGradient id="cardA" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#ddd6ff"/></linearGradient><linearGradient id="cardB" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d8ceff"/><stop offset="1" stop-color="#9a87f0"/></linearGradient><filter id="shadow"><feGaussianBlur stdDeviation="7"/></filter></defs><ellipse cx="183" cy="213" rx="108" ry="15" fill="#2e227f" opacity=".28" filter="url(#shadow)"/><ellipse cx="183" cy="126" rx="150" ry="65" transform="rotate(-16 183 126)" fill="none" stroke="#d7ceff" stroke-opacity=".42" stroke-dasharray="4 6"/><circle cx="302" cy="67" r="4" fill="#d9d1ff"/><circle cx="54" cy="150" r="3" fill="#d9d1ff"/><path d="M283 135v17m-8-8h16M71 62v14m-7-7h14" stroke="#e8e1ff" stroke-width="2.5" stroke-linecap="round"/><g transform="rotate(-13 165 128)"><rect x="87" y="43" width="155" height="164" rx="15" fill="#8e7be5"/><rect x="83" y="38" width="155" height="164" rx="15" fill="url(#cardB)" stroke="#dfd6ff" stroke-width="1.5"/><path d="M102 63h58M102 75h88" stroke="#eee8ff" stroke-width="5" stroke-linecap="round" opacity=".8"/></g><g transform="rotate(9 193 125)"><rect x="119" y="49" width="151" height="165" rx="15" fill="#a99bf2"/><rect x="117" y="43" width="151" height="165" rx="15" fill="url(#cardA)" stroke="#fff" stroke-width="1.5"/><rect x="134" y="60" width="39" height="11" rx="5.5" fill="#b5a7f2"/><circle cx="192" cy="111" r="24" fill="#e7e0ff"/><path d="m182 111 7 7 14-16" fill="none" stroke="#6552ce" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M139 155h104M139 168h80M139 181h51" stroke="#c4b9ef" stroke-width="5" stroke-linecap="round"/></g><g transform="translate(280 29)"><path d="m0 9 4 4 9-10" fill="none" stroke="#6552ce" stroke-width="2.7" stroke-linecap="round"/><circle cx="7" cy="8" r="14" fill="none" stroke="#e5ddff" stroke-width="2"/></g></svg>';
+function top(title,sub,action=true){return '<header class="top"><div><div class="eyebrow">'+icon('calendar')+esc(new Intl.DateTimeFormat('zh-TW',{year:'numeric',month:'long',day:'numeric',weekday:'long'}).format(new Date()))+'</div><h1>'+title+'</h1><p class="subtitle">'+sub+'</p></div>'+(action?'<button class="btn primary" data-action="add">'+icon('plus')+'新增錯題</button>':'')+'</header>'}
+function dashboard(){
+ let due=dueCards().length, recent=[...data.cards].sort((a,b)=>b.created-a.created).slice(0,4);
+ return top('學習總覽','掌握錯題進度，讓每一次複習更有成效。')+
+  (!data.cards.length?'<section class="panel settings-panel"><h2>載入你的錯題庫</h2><p>從原本的網站匯出 JSON 備份，再匯入這個裝置。</p><button class="btn secondary" data-action="import">匯入備份</button></section>':'')+
+ '<section class="hero"><div class="hero-copy"><div class="hero-kicker"><span class="dot"></span>今日複習計畫</div><h2>把錯題變成記憶。</h2><p>'+(due?'有 '+due+' 道錯題等待複習，準備好了就開始吧。':'目前沒有到期錯題，可以自由練習或新增錯題。')+'</p><button class="btn" data-action="'+(due?'start':'review')+'">'+icon('play')+(due?'開始複習':'前往複習')+'</button></div><div class="hero-art">'+art+'</div></section>'+
+ '<div class="metrics">'+metric('clock','amber','待複習',due,'已到複習時間')+metric('layers','violet','錯題總數',data.cards.length,'共 '+subjects().length+' 個科目')+metric('flame','mint','連續複習',streak()+' 天','每天累積學習紀錄')+'</div>'+
+ '<div class="lower"><section class="panel"><div class="panel-head"><h2>最近加入的錯題</h2><button class="text-link" data-action="bank">查看全部 '+icon('arrow')+'</button></div><div class="recent">'+(recent.length?recent.map(c=>'<button class="recent-row" data-edit="'+esc(c.id)+'">'+mark(c.subject)+'<div class="row-main"><div class="row-title">'+esc(c.question)+'</div><div class="row-sub">'+esc(c.subject)+(c.tags?' · '+esc(c.tags):'')+'</div></div>'+pill(c)+'</button>').join(''):'<div class="empty">還沒有錯題，新增第一題開始吧。</div>')+'</div></section><section class="panel"><div class="panel-head"><h2>複習活動</h2></div>'+chart()+'</section></div>'+
+ (data.cards.some(c=>c.example)?'<p class="example-note">目前包含範例錯題與複習紀錄。可至「資料管理」移除範例。</p>':'');
+}
+function bank(){
+ let list=data.cards.filter(c=>(!filterSubject||c.subject===filterSubject)&&(filterStatus==='all'||(filterStatus==='due'?c.due<=Date.now():c.due>Date.now()))&&(!filterText||[c.question,c.answer,c.wrongAnswer,c.notes,c.tags,c.subject].join(' ').toLowerCase().includes(filterText.toLowerCase()))).sort((a,b)=>b.created-a.created);
+ return top('錯題庫','搜尋、整理與編輯你的錯題。')+
+ '<div class="toolbar"><input class="field search" id="search" placeholder="搜尋題目、答案或標籤…" value="'+esc(filterText)+'"><select class="select" id="subjectFilter"><option value="">所有科目</option>'+subjects().map(s=>'<option '+(s===filterSubject?'selected':'')+' value="'+esc(s)+'">'+esc(s)+'</option>').join('')+'</select><select class="select" id="statusFilter">'+[['all','所有狀態'],['due','待複習'],['future','尚未到期']].map(r=>'<option value="'+r[0]+'" '+(filterStatus===r[0]?'selected':'')+'>'+r[1]+'</option>').join('')+'</select></div>'+
+ '<p class="hint">共 '+list.length+' 題</p><div class="bank-list">'+(list.length?list.map(c=>'<article class="bank-card">'+mark(c.subject)+'<div class="row-main"><div class="row-title">'+esc(c.question)+'</div><div class="row-sub"><span>'+esc(c.subject)+'</span>'+pill(c)+(c.tags?'<span class="tag">'+esc(c.tags)+'</span>':'')+(c.example?'<span class="tag">範例</span>':'')+'</div></div><div class="bank-actions"><button class="icon-btn" data-edit="'+esc(c.id)+'" aria-label="編輯錯題">'+icon('edit')+'</button><button class="icon-btn" data-delete="'+esc(c.id)+'" aria-label="刪除錯題">'+icon('trash')+'</button></div></article>').join(''):'<div class="panel empty"><h3>沒有符合的錯題</h3><p>調整搜尋條件，或新增一題。</p></div>')+'</div>';
+}
+function reviewPage(){
+ let due=dueCards().length;
+ return top('間隔複習','先回想答案，再評估你對這道題目的熟悉程度。',false)+
+ '<div class="review-box"><section class="panel settings-panel"><h2>準備開始</h2><p>目前有 '+due+' 題已到複習時間。翻開答案後，選擇「重來、困難、良好、簡單」，系統會安排下一次複習。</p><div class="toolbar"><select class="select" id="reviewSubject"><option value="">所有科目</option>'+subjects().map(s=>'<option value="'+esc(s)+'">'+esc(s)+'</option>').join('')+'</select></div><div class="inline-actions"><button class="btn primary" data-action="start">'+icon('play')+'開始到期複習</button><button class="btn secondary" data-action="practice">自由練習全部</button></div></section></div>';
+}
+function startSession(all){
+ let subject=$('reviewSubject')?$('reviewSubject').value:'';
+ let cards=(all?[...data.cards]:dueCards()).filter(c=>!subject||c.subject===subject);
+ if(!cards.length){notify('目前沒有符合條件的錯題。');return}
+ session={ids:cards.map(c=>c.id),index:0,flipped:false,done:0,practice:all};page='session';render();
+}
+function intervals(c){let n=c.interval||0;return [600000,Math.max(1,Math.round(n*1.2))*DAY,Math.max(3,Math.round(n*2.5))*DAY,Math.max(7,Math.round(n*3.5))*DAY]}
+function intervalLabel(ms){if(ms<DAY)return '10 分鐘';let n=Math.round(ms/DAY);return n+' 天'}
+function sessionPage(){
+ if(!session)return reviewPage();
+ let c=data.cards.find(x=>x.id===session.ids[session.index]);
+ if(!c)return top('複習完成','這次的複習已結束。',false)+'<div class="panel empty"><h3>完成 '+session.done+' 題</h3><p>複習排程已更新。</p><div class="inline-actions" style="justify-content:center"><button class="btn primary" data-action="home">返回總覽</button><button class="btn secondary" data-action="review">複習選項</button></div></div>';
+ return top('複習中','試著先在心中作答，再查看答案。',false)+'<div class="review-box"><div class="review-meta"><span>第 '+(session.index+1)+' / '+session.ids.length+' 題</span><button class="text-link" data-action="review">結束本次複習</button></div><div class="progress"><div style="width:'+session.index/session.ids.length*100+'%"></div></div><section class="panel review-card"><div class="review-meta"><span class="pill violet">'+esc(c.subject)+'</span><span>'+(session.practice?'自由練習':'到期複習')+'</span></div><div class="question-text">'+esc(c.question)+'</div>'+(c.image?'<img class="card-image" src="'+esc(c.image)+'" alt="題目圖片">':'')+
+ (session.flipped?'<div class="answer-area"><h3>正確答案</h3><div class="answer-text">'+esc(c.answer)+'</div>'+(c.wrongAnswer?'<h3>我當時的答案</h3><div class="answer-text">'+esc(c.wrongAnswer)+'</div>':'')+(c.notes?'<h3>解析與錯誤原因</h3><div class="answer-text">'+esc(c.notes)+'</div>':'')+'</div>':'<div class="review-controls"><button class="btn primary" data-action="flip">'+icon('flip')+'顯示答案</button></div>')+'</section>'+
+ (session.flipped?'<div class="review-controls">'+['重來','困難','良好','簡單'].map((r,i)=>'<button class="rating r'+i+'" data-rate="'+i+'">'+r+'<small>'+intervalLabel(intervals(c)[i])+'後</small></button>').join('')+'</div>':'')+'</div>';
+}
+function rate(i){
+ if(!session||!session.flipped)return;
+ let c=data.cards.find(x=>x.id===session.ids[session.index]);if(!c)return;
+ let old=JSON.stringify(data);
+ let ms=intervals(c)[i];c.interval=i===0?0:Math.round(ms/DAY);c.due=Date.now()+ms;c.reviewCount=(c.reviewCount||0)+1;
+ data.logs.push({id:id(),cardId:c.id,time:Date.now(),rating:i,example:!!c.example});
+ if(!persist()){data=JSON.parse(old);return}session.index++;session.done++;session.flipped=false;render();
+}
+function stats(){
+ let counts=subjects().map(s=>[s,data.cards.filter(c=>c.subject===s).length]).sort((a,b)=>b[1]-a[1]),max=Math.max(1,...counts.map(r=>r[1]));
+ return top('學習統計','查看複習活動與各科目的錯題分布。',false)+'<div class="metrics">'+metric('layers','violet','錯題總數',data.cards.length,'已儲存題目')+metric('review','amber','累計複習',data.logs.length,'所有評分紀錄')+metric('flame','mint','連續複習',streak()+' 天','從最近複習日計算')+'</div><div class="stats-grid"><section class="panel"><div class="panel-head"><h2>複習活動</h2></div>'+chart()+'</section><section class="panel settings-panel"><h2>科目分布</h2>'+(counts.length?counts.map(r=>'<div class="subject-row"><div class="subject-line"><span>'+esc(r[0])+'</span><span>'+r[1]+' 題</span></div><div class="subject-track"><div style="width:'+r[1]/max*100+'%;background:'+color(r[0])[1]+'"></div></div></div>').join(''):'<p>尚無錯題。</p>')+'</section></div>';
+}
+function settings(){
+ let examples=data.cards.filter(c=>c.example).length;
+ return top('資料管理','管理本機資料與備份檔案。',false)+
+ '<section class="panel settings-panel"><h2>備份與匯入</h2><p>錯題與複習紀錄先儲存在目前瀏覽器。也可以啟用下方的 GitHub 自動同步。清除瀏覽器資料前請先備份。</p><div class="inline-actions"><button class="btn primary" data-action="export">'+icon('download')+'匯出備份</button><button class="btn secondary" data-action="import">'+icon('upload')+'匯入備份</button><button class="btn secondary" data-action="restore">還原整份備份</button></div><p class="hint">匯入會合併新題目與紀錄。要帶入另一台裝置的最新複習進度，請先備份目前資料，再使用還原整份備份。</p></section>'+
+ cloudPanel()+
+ '<section class="panel settings-panel"><h2>範例資料</h2><p>目前有 '+examples+' 道範例錯題。移除範例會一併移除範例題目的複習紀錄。</p><button class="btn secondary" data-action="clearExamples" '+(examples?'':'disabled')+'>移除範例資料</button></section>'+
+ '<section class="panel settings-panel"><h2>清除所有資料</h2><p>將刪除全部錯題與複習紀錄。建議先匯出備份。</p><button class="btn danger" data-action="clearAll">'+icon('trash')+'清除所有資料</button></section>';
+}
+const navItems=[['home','學習總覽'],['review','間隔複習'],['bank','錯題庫'],['stats','學習統計']];
+function render(){
+ $('nav').innerHTML=navItems.map(([p,l])=>'<button data-action="'+p+'" class="'+((page===p||(page==='session'&&p==='review'))?'active':'')+'">'+icon(p)+l+'</button>').join('');
+ $('settingsLink').className='side-link '+(page==='settings'?'active':'');$('settingsLink').innerHTML=icon('settings')+'資料管理';
+ $('app').innerHTML=({home:dashboard,bank,review:reviewPage,session:sessionPage,stats,settings}[page]||dashboard)();
+ if(page==='bank'){
+  $('search').addEventListener('input',e=>{let pos=e.target.selectionStart;filterText=e.target.value;render();$('search').focus();$('search').setSelectionRange(pos,pos)});
+  $('subjectFilter').onchange=e=>{filterSubject=e.target.value;render()};
+  $('statusFilter').onchange=e=>{filterStatus=e.target.value;render()};
+ }
+}
+function go(p){if(p==='session')return;page=p;session=null;render();window.scrollTo(0,0)}
+function openEditor(cid){
+ let c=data.cards.find(x=>x.id===cid);editing=c?c.id:null;imageDraft=c?c.image||'':'';imageLoading=false;imageVersion++;
+ $('editorTitle').textContent=c?'編輯錯題':'新增錯題';$('question').value=c?c.question:'';$('subject').value=c?c.subject:'';$('answer').value=c?c.answer:'';$('wrongAnswer').value=c?c.wrongAnswer||'':'';$('notes').value=c?c.notes:'';$('tags').value=c?c.tags:'';$('imageFile').value='';
+ $('subjectList').innerHTML=subjects().map(s=>'<option value="'+esc(s)+'"></option>').join('');preview();$('editor').showModal();$('question').focus();
+}
+function preview(){
+ $('imagePreview').innerHTML=imageDraft?'<img class="card-image" src="'+esc(imageDraft)+'" alt="圖片預覽"><button type="button" class="btn secondary small" id="removeImage">移除圖片</button>':'';
+ if($('removeImage'))$('removeImage').onclick=()=>{imageDraft='';$('imageFile').value='';preview()};
+}
+function validImage(s){return typeof s==='string'&&/^data:image\/(png|jpeg|webp|gif);base64,[a-z0-9+/=]+$/i.test(s)}
+function loadImage(f){
+ if(!f)return;
+ if(!['image/png','image/jpeg','image/webp','image/gif'].includes(f.type)||f.size>2*1024*1024){notify('請選擇 2 MB 以下的支援圖片。');$('imageFile').value='';return}
+ let version=++imageVersion,reader=new FileReader();imageLoading=true;
+ reader.onload=()=>{if(version!==imageVersion)return;imageLoading=false;if(validImage(reader.result)){imageDraft=reader.result;preview()}};
+ reader.onerror=()=>{if(version!==imageVersion)return;imageLoading=false;notify('無法讀取圖片，請重新選擇。')};
+ reader.readAsDataURL(f);
+}
+$('imageFile').onchange=()=>loadImage($('imageFile').files[0]);
+$('editor').addEventListener('paste',e=>{let f=Array.from(e.clipboardData?.files||[]).find(x=>x.type.startsWith('image/'));if(f){e.preventDefault();loadImage(f)}});
+$('editForm').onsubmit=e=>{
+ e.preventDefault();if(imageLoading){notify('圖片讀取中，請稍候再儲存。');return}let q=$('question').value.trim(),s=$('subject').value.trim(),a=$('answer').value.trim();if(!q||!s||!a){notify('請填寫題目、科目與答案。');return}
+ let fields={question:q,subject:s,answer:a,wrongAnswer:$('wrongAnswer').value.trim(),notes:$('notes').value.trim(),tags:$('tags').value.trim(),image:imageDraft};
+ let old=JSON.stringify(data);
+ if(editing){let c=data.cards.find(x=>x.id===editing);if(!c)return;if(c.example){c.example=false;c.created=Date.now();data.logs=data.logs.filter(l=>!(l.cardId===c.id&&l.example))}Object.assign(c,fields)}else{data.cards.push({...fields,id:id(),due:Date.now(),created:Date.now(),interval:0,reviewCount:0,example:false})}
+ if(!persist()){data=JSON.parse(old);return}
+ $('editor').close();render();notify(editing?'錯題已更新。':'錯題已新增，可立即複習。');
+};
+$('closeEditor').onclick=$('cancelEdit').onclick=()=>$('editor').close();
+function exportData(filename){
+ let blob=new Blob([JSON.stringify({version:1,...data},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download=filename||('study-deck-'+dayKey(Date.now())+'.json');a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);notify('備份檔案已匯出。');
+}
+function normalizeCard(c){
+ if(!c||typeof c.id!=='string'||typeof c.question!=='string'||!c.question.trim()||typeof c.answer!=='string'||!c.answer.trim()||typeof c.subject!=='string'||!c.subject.trim())return null;
+ return {id:c.id,question:c.question,answer:c.answer,subject:c.subject,wrongAnswer:String(c.wrongAnswer||''),notes:String(c.notes||''),tags:String(c.tags||''),image:validImage(c.image)?c.image:'',due:Number.isFinite(c.due)?c.due:Date.now(),created:Number.isFinite(c.created)?c.created:Date.now(),interval:Number.isFinite(c.interval)&&c.interval>=0?c.interval:0,reviewCount:Number.isFinite(c.reviewCount)?c.reviewCount:0,example:!!c.example};
+}
+$('restoreFile').onchange=async e=>{
+ let f=e.target.files[0];if(!f)return;
+ try{
+  let obj=JSON.parse(await f.text());
+  if(!Array.isArray(obj.cards)||!Array.isArray(obj.logs))throw Error();
+  let cards=obj.cards.map(normalizeCard);
+  if(cards.some(c=>!c)||new Set(cards.map(c=>c.id)).size!==cards.length)throw Error();
+  let ids=new Set(cards.map(c=>c.id));
+  let logs=obj.logs.filter(l=>l&&typeof l.id==='string'&&ids.has(l.cardId)&&Number.isFinite(l.time)).map(l=>({id:l.id,cardId:l.cardId,time:l.time,rating:l.rating,example:!!l.example}));
+  if(!confirm('還原會取代此瀏覽器的所有錯題與複習紀錄。確定已備份並繼續？'))return;
+  let old=JSON.stringify(data);data={cards,logs};
+  if(!persist()){data=JSON.parse(old);return}
+  page='home';session=null;render();notify('整份備份已還原。');
+ }catch(err){notify('無法還原，請選擇有效的 JSON 備份。')}
+ finally{e.target.value=''}
+};
+$('importFile').onchange=async e=>{
+ let f=e.target.files[0];if(!f)return;
+ try{
+  let obj=JSON.parse(await f.text());if(!Array.isArray(obj.cards)||!Array.isArray(obj.logs))throw Error();
+  let incoming=obj.cards.map(normalizeCard);if(incoming.some(c=>!c))throw Error();
+  let old=JSON.stringify(data),ids=new Set(data.cards.map(c=>c.id)),added=0;
+  incoming.forEach(c=>{if(!ids.has(c.id)){data.cards.push(c);ids.add(c.id);added++}});
+  let logIds=new Set(data.logs.map(l=>l.id));obj.logs.forEach(l=>{if(l&&typeof l.id==='string'&&ids.has(l.cardId)&&Number.isFinite(l.time)&&!logIds.has(l.id)){data.logs.push({id:l.id,cardId:l.cardId,time:l.time,rating:l.rating,example:!!l.example});logIds.add(l.id)}});
+  if(!persist()){data=JSON.parse(old);return}render();notify('匯入完成，新增 '+added+' 道錯題。');
+ }catch(err){notify('無法匯入，請選擇此網站匯出的有效 JSON 備份。')}
+ finally{e.target.value=''}
+};
+function removeCards(predicate){let old=JSON.stringify(data),removed=new Set(data.cards.filter(predicate).map(c=>c.id));data.cards=data.cards.filter(c=>!removed.has(c.id));data.logs=data.logs.filter(l=>!removed.has(l.cardId));if(!persist()){data=JSON.parse(old);return}render();notify('已刪除 '+removed.size+' 道錯題。')}
+document.addEventListener('click',e=>{
+ let b=e.target.closest('button');if(!b)return;
+ if(b.dataset.edit!==undefined){openEditor(b.dataset.edit);return}
+ if(b.dataset.delete!==undefined){let cid=b.dataset.delete;if(confirm('確定刪除這道錯題及其複習紀錄？'))removeCards(c=>c.id===cid);return}
+ if(b.dataset.rate!==undefined){rate(Number(b.dataset.rate));return}
+ let action=b.dataset.action;if(!action)return;
+ if(['home','review','bank','stats','settings'].includes(action)){go(action);return}
+ if(action==='add')openEditor();
+ if(action==='start')startSession(false);
+ if(action==='practice')startSession(true);
+ if(action==='flip'&&session){session.flipped=true;render()}
+ if(action==='export')exportData();
+ if(action==='cloudConnect')cloudConnect();
+ if(action==='cloudDisconnect')cloudDisconnect();
+ if(action==='cloudSync')cloudSync();
+ if(action==='cloudPull')cloudPull();
+ if(action==='cloudKeep')cloudKeep();
+ if(action==='import')$('importFile').click();
+ if(action==='restore')$('restoreFile').click();
+ if(action==='clearExamples'&&confirm('確定移除範例錯題及其複習紀錄？'))removeCards(c=>c.example);
+ if(action==='clearAll'&&confirm('確定清除全部錯題與複習紀錄？此操作無法復原。'))removeCards(()=>true);
+});
+$('brandMark').innerHTML=icon('book');$('storageIcon').innerHTML=icon('save');$('closeEditor').innerHTML=icon('close');$('settingsLink').dataset.action='settings';
+document.addEventListener('keydown',e=>{if(page!=='session'||$('editor').open||e.target.matches('input,textarea,select,button'))return;if(e.code==='Space'){e.preventDefault();if(session&&!session.flipped){session.flipped=true;render()}}else if(session&&session.flipped&&['1','2','3','4'].includes(e.key)){e.preventDefault();rate(Number(e.key)-1)}});
+const CLOUD_KEY='study-deck-cloud-v1', TOKEN_KEY='study-deck-github-token-v1';
+const DEFAULT_REPO='';
+let cloudMeta={repo:DEFAULT_REPO,branch:'main',sha:null,dirty:false,enabled:false};
+let cloudToken='',cloudBusy=false,cloudConflict=false,cloudGeneration=0,cloudTimer=null;
+let cloudMessage='尚未連線至 GitHub。';
+function cloudRead(){
+ try{
+  const m=JSON.parse(localStorage.getItem(CLOUD_KEY)||'null');
+  if(m&&typeof m.repo==='string')cloudMeta={...cloudMeta,...m};
+  cloudToken=sessionStorage.getItem(TOKEN_KEY)||localStorage.getItem(TOKEN_KEY)||'';
+ }catch(e){}
+}
+function cloudStore(){localStorage.setItem(CLOUD_KEY,JSON.stringify(cloudMeta))}
+function cloudPaint(){
+ $('cloudBanner').hidden=!cloudMeta.enabled&&!cloudConflict;
+ $('cloudLabel').textContent=cloudMessage;
+ if(page==='settings')render();
+}
+function cloudPanel(){
+ const active=cloudMeta.enabled&&!!cloudToken;
+ return '<section class="panel settings-panel"><h2>GitHub 自動同步</h2><p>'+esc(cloudMessage)+'</p>'+
+ (active?'<p class="hint">儲存錯題與複習評分後會自動提交。開啟頁面時也會檢查雲端更新。</p>':
+ '<div class="modal-body" style="padding:0 0 12px"><div><label class="label" for="cloudRepo">私人儲存庫</label><input class="field" id="cloudRepo" value="'+esc(cloudMeta.repo)+'" placeholder="帳號/儲存庫"></div>'+
+ '<div><label class="label" for="cloudToken">GitHub 存取權杖</label><input class="field" id="cloudToken" type="password" autocomplete="off" placeholder="貼上可存取此儲存庫的權杖"></div>'+
+ '<label class="hint"><input type="checkbox" id="cloudRemember"> 在此裝置記住權杖</label></div>')+
+ '<div class="inline-actions">'+(active?'<button class="btn secondary" data-action="cloudDisconnect">中斷連線</button><button class="btn secondary" data-action="cloudSync">立即同步</button>':
+ '<button class="btn primary" data-action="cloudConnect">連線並啟用</button>')+
+ (cloudConflict?'<button class="btn secondary" data-action="cloudPull">載入雲端版本</button><button class="btn danger" data-action="cloudKeep">保留本機並上傳</button>':'')+'</div>'+
+ '<p class="hint">權杖只會傳送至 GitHub。未勾選記住時，關閉分頁後可能需要重新連線。同步需要頁面開啟，離線變更會留在此瀏覽器。</p></section>';
+}
+function cloudChanged(){
+ cloudMeta.dirty=true;cloudGeneration++;
+ try{cloudStore()}catch(e){}
+ if(cloudMeta.enabled&&cloudToken&&!cloudConflict){
+  cloudMessage='已儲存，等待同步。';cloudPaint();clearTimeout(cloudTimer);cloudTimer=setTimeout(cloudSync,3000);
+ }
+}
+function cloudValidRepo(repo){return /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repo)&&!repo.split('/').some(x=>x==='.'||x==='..')}
+async function cloudApi(path,options={}){
+ if(!cloudToken||!cloudValidRepo(cloudMeta.repo))throw Error('請先連線 GitHub。');
+ const r=await fetch('https://api.github.com/repos/'+cloudMeta.repo+path,{
+  ...options,headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+cloudToken,...options.headers}
+ });
+ if(!r.ok){let e=Error(r.status===401?'GitHub 權杖無法使用。':r.status===403?'GitHub 拒絕存取或已達使用上限。':'GitHub 回應錯誤 '+r.status+'。');e.status=r.status;throw e}
+ return r;
+}
+async function cloudRepoInfo(){
+ const r=await cloudApi('');const info=await r.json();
+ if(!info.private)throw Error('此儲存庫目前為公開，請使用私人儲存庫。');
+ return info.default_branch||'main';
+}
+async function cloudReadFile(){
+ const suffix='/contents/notebook.json?ref='+encodeURIComponent(cloudMeta.branch);
+ let r;
+ try{r=await cloudApi(suffix)}catch(e){if(e.status===404)return {sha:null,data:null};throw e}
+ const file=await r.json();
+ if(!file.sha)throw Error('GitHub 備份格式不正確。');
+ let text;
+ if(file.encoding==='base64'&&file.content){
+  const bytes=Uint8Array.from(atob(file.content.replace(/\s/g,'')),c=>c.charCodeAt(0));
+  text=new TextDecoder().decode(bytes);
+ }else{
+  r=await cloudApi(suffix,{headers:{Accept:'application/vnd.github.raw+json'}});text=await r.text();
+ }
+ const obj=JSON.parse(text);
+ if(!Array.isArray(obj.cards)||!Array.isArray(obj.logs))throw Error('GitHub 備份格式不正確。');
+ return {sha:file.sha,data:{cards:obj.cards,logs:obj.logs}};
+}
+function cloudAdopt(remote){
+ if(!remote.data)throw Error('GitHub 尚無備份。');
+ const cards=remote.data.cards.map(normalizeCard);
+ if(cards.some(c=>!c)||new Set(cards.map(c=>c.id)).size!==cards.length)throw Error('GitHub 備份格式不正確。');
+ const ids=new Set(cards.map(c=>c.id));
+ const logs=remote.data.logs.filter(l=>l&&typeof l.id==='string'&&ids.has(l.cardId)&&Number.isFinite(l.time));
+ const next={cards,logs};localStorage.setItem(KEY,JSON.stringify(next));data=next;
+ cloudMeta.sha=remote.sha;cloudMeta.dirty=false;cloudConflict=false;cloudStore();
+}
+function cloudEncode(s){
+ const bytes=new TextEncoder().encode(s);let bin='';
+ for(let i=0;i<bytes.length;i+=8192)bin+=String.fromCharCode(...bytes.subarray(i,i+8192));
+ return btoa(bin);
+}
+async function cloudConnect(){
+ const repo=$('cloudRepo').value.trim(),token=$('cloudToken').value.trim(),remember=$('cloudRemember').checked;
+ if(!cloudValidRepo(repo)||!token){notify('請填寫私人儲存庫與 GitHub 權杖。');return}
+ const oldMeta={...cloudMeta},oldToken=cloudToken;
+ cloudMeta.repo=repo;cloudToken=token;
+ try{
+  cloudMeta.branch=await cloudRepoInfo();
+  const remote=await cloudReadFile();
+  if(repo!==oldMeta.repo){cloudMeta.sha=null;cloudMeta.dirty=true}
+  const localHasData=!!(data.cards.length||data.logs.length);
+  const same=remote.data&&JSON.stringify(remote.data)===JSON.stringify({cards:data.cards,logs:data.logs});
+  if(same){cloudMeta.sha=remote.sha;cloudMeta.dirty=false;cloudConflict=false}
+  else if(remote.data&&!cloudMeta.dirty&&(!localHasData||(repo===oldMeta.repo&&oldMeta.sha))){cloudAdopt(remote)}
+  else if(remote.sha!==cloudMeta.sha&&(localHasData||cloudMeta.dirty)){cloudConflict=true;cloudMeta.dirty=true}
+  else {cloudMeta.sha=remote.sha;cloudConflict=false;if(localHasData)cloudMeta.dirty=true}
+  cloudMeta.enabled=true;
+  sessionStorage.setItem(TOKEN_KEY,token);
+  if(remember)localStorage.setItem(TOKEN_KEY,token);else localStorage.removeItem(TOKEN_KEY);
+  cloudStore();cloudMessage=cloudConflict?'本機與 GitHub 版本不同，請在資料管理選擇版本。':'GitHub 自動同步已啟用。';
+  cloudPaint();if(cloudMeta.dirty&&!cloudConflict)cloudSync();
+ }catch(e){cloudMeta=oldMeta;cloudToken=oldToken;notify(e.message||'無法連線至 GitHub。')}
+}
+function cloudDisconnect(){
+ cloudMeta.enabled=false;cloudToken='';cloudConflict=false;
+ sessionStorage.removeItem(TOKEN_KEY);localStorage.removeItem(TOKEN_KEY);cloudStore();
+ cloudMessage='已中斷 GitHub 連線，錯題仍保存在此瀏覽器。';cloudPaint();
+}
+async function cloudSync(){
+ if(!cloudMeta.enabled||!cloudToken||cloudBusy||cloudConflict)return;
+ cloudBusy=true;const sent=cloudGeneration;
+ try{
+  await cloudRepoInfo();
+  const remote=await cloudReadFile();
+  if(!cloudMeta.dirty){
+   if(remote.sha!==cloudMeta.sha){
+    if(!remote.data){cloudConflict=true;cloudMessage='GitHub 備份已不存在，請在資料管理選擇版本。';return}
+    if(page==='session'||$('editor').open){cloudMessage='雲端有更新，結束編輯後會載入。';return}
+    cloudAdopt(remote);render();
+   }
+   cloudMessage='GitHub 已同步。';return;
+  }
+  if(remote.sha!==cloudMeta.sha){
+   if(remote.data&&JSON.stringify(remote.data)===JSON.stringify({cards:data.cards,logs:data.logs})){
+    cloudMeta.sha=remote.sha;cloudMeta.dirty=false;cloudStore();cloudMessage='GitHub 已同步。';return
+   }
+   cloudConflict=true;cloudMessage='GitHub 已有其他變更，請在資料管理選擇版本。';return;
+  }
+  const content=cloudEncode(JSON.stringify({version:1,cards:data.cards,logs:data.logs},null,2));
+  const body={message:'Sync study notebook',content,branch:cloudMeta.branch};
+  if(remote.sha)body.sha=remote.sha;
+  let r;
+  try{r=await cloudApi('/contents/notebook.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})}
+  catch(e){if(e.status===409||e.status===422){cloudConflict=true;cloudMessage='GitHub 版本已變更，請在資料管理選擇版本。';return}throw e}
+  const result=await r.json();cloudMeta.sha=result.content.sha;
+  cloudMeta.dirty=sent!==cloudGeneration;cloudStore();cloudMessage=cloudMeta.dirty?'等待下一次同步。':'GitHub 已同步。';
+ }catch(e){cloudMessage=(e.message||'同步失敗。')+' 變更保留在此瀏覽器，稍後重試。'}
+ finally{cloudBusy=false;cloudPaint()}
+ if(cloudMeta.dirty&&!cloudConflict&&sent!==cloudGeneration){clearTimeout(cloudTimer);cloudTimer=setTimeout(cloudSync,3000)}
+}
+async function cloudPull(){
+ try{
+  await cloudRepoInfo();const remote=await cloudReadFile();
+  if(!remote.data){notify('GitHub 尚無備份。');return}
+  if(!confirm('載入 GitHub 版本會取代此瀏覽器的錯題與複習紀錄。請先匯出本機備份。確定載入？'))return;
+  cloudAdopt(remote);cloudMessage='已載入 GitHub 版本。';page='home';session=null;render();cloudPaint();
+ }catch(e){notify(e.message||'無法載入 GitHub 版本。')}
+}
+async function cloudKeep(){
+ if(!confirm('保留本機版本會以此瀏覽器的資料取代 GitHub 上的備份。請先匯出需要保留的雲端資料。確定上傳？'))return;
+ try{
+  await cloudRepoInfo();const remote=await cloudReadFile();
+  cloudMeta.sha=remote.sha;cloudMeta.dirty=true;cloudConflict=false;cloudStore();cloudSync();
+ }catch(e){notify(e.message||'無法連線 GitHub。')}
+}
+function cloudInit(){
+ cloudRead();
+ if(cloudMeta.enabled&&cloudToken){
+  cloudMessage='正在檢查 GitHub 更新。';cloudPaint();cloudSync();
+ }else if(cloudMeta.enabled){cloudMessage='請重新連線 GitHub 以繼續同步。';cloudMeta.enabled=false;cloudStore()}
+ setInterval(()=>{if(!document.hidden&&page!=='session'&&!$('editor').open)cloudSync()},90000);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&page!=='session'&&!$('editor').open)cloudSync()});
+}
+
+let previousDue=dueCards().length;
+setInterval(()=>{let n=dueCards().length;if(n!==previousDue&&page==='home'&&!$('editor').open)render();previousDue=n},30000);
+render();
+cloudInit();
+})();
+</script>
+</body>
+</html>
